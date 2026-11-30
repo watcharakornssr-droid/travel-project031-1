@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>เที่ยวบ้านเรา</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<header>
+		<p class="site-name">เที่ยวบ้านเรา</p>
+		<nav aria-label="เมนูหลัก">
+	<ul>
+		<li><a href="index.html" >หน้าแรก</a></li>
+		<li><a href="places.html">ที่เที่ยว</a></li>
+		<li><a href="food.html">อาหาร</a></li>
+		<li><a href="plan.html">วางแผนเที่ยว</a></li>
+		<li><a href="travel.html">ข้อมูลการเดินทาง</a></li>	
+		<li id="loginMenu">
+   		 <a href="login.html">เข้าสู่ระบบ</a>
+		</li>
+		<li id="userMenu" style="display: none;">
+    		<span id="welcomeUser"></span>
+    		<button type="button" id="logoutBtn">ออกจากระบบ</button>
+		</li>
+
+	</ul>
+	</nav>
+</header>
+<main>
+<h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+
+<section class="gallery-section">
+    <h2>สถานที่ท่องเที่ยวจังหวัดประจวบคีรีขันธ์</h2>
+
+    <div class="slideshow">
+
+        <div class="slide active">
+            <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+            <div class="slide-caption">อ่าวมะนาว</div>
+        </div>
+
+        <div class="slide">
+            <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+            <div class="slide-caption">เขาช่องกระจก</div>
+        </div>
+
+        <div class="slide">
+            <img src="images/KLM.jpg" alt="เขาล้อมหมวก">
+            <div class="slide-caption">เขาล้อมหมวก</div>
+        </div>
+
+        <div class="slide">
+            <img src="images/lukmuang.jpg" alt="ศาลหลักเมือง">
+            <div class="slide-caption">ศาลหลักเมือง</div>
+        </div>
+
+        <div class="slide">
+            <img src="images/sapanpla.jpg" alt="สะพานปลา">
+            <div class="slide-caption">สะพานปลา</div>
+        </div>
+         <div class="slide">
+            <img src="images/cl.jpg" alt="ตาล 3 ต้น ปากน้ำปราณบุรี">
+            <div class="slide-caption">ตาล 3 ต้น ปากน้ำปราณบุรี</div>
+        </div>
+        <div class="slide">
+            <img src="images/j.jpg" alt="ถ้ำเขาจูบกัน ท่าเรือชมทุ่ง เกาะไผ่แคมป์ปิ้ง">
+            <div class="slide-caption">ถ้ำเขาจูบกัน ท่าเรือชมทุ่ง เกาะไผ่แคมป์ปิ้ง</div>
+        </div>
+        <div class="slide">
+            <img src="images/kt.jpg" alt="จุดชมวิวเขาหินเหล็กไฟ">
+            <div class="slide-caption">จุดชมวิวเขาหินเหล็กไฟ</div>
+        </div>
+        <div class="slide">
+            <img src="images/fr.jpg" alt="ผาฝั่งแดง">
+            <div class="slide-caption">ผาฝั่งแดง</div>
+        </div>
+        <div class="slide">
+            <img src="images/v.jpg" alt="อ่าวบ่อทองหลางและทะเลแหวก">
+            <div class="slide-caption">อ่าวบ่อทองหลางและทะเลแหวก</div>
+        </div>
+        <div class="slide">
+            <img src="images/had.jpg" alt="หาดวนกร">
+            <div class="slide-caption">หาดวนกร</div>
+        </div>
+        <div class="slide">
+            <img src="images/on.jpg" alt="อุทยานแห่งชาติเขาสามร้อยยอด (โซนเขาแดง)">
+            <div class="slide-caption">อุทยานแห่งชาติเขาสามร้อยยอด (โซนเขาแดง)</div>
+        </div>
+
+        <button class="prev" id="prevSlide">&#10094;</button>
+        <button class="next" id="nextSlide">&#10095;</button>
+
+    </div>
+    <div class="dots" id="slideDots"></div>
+</section>
+<section class="card search-section" id="placeSearch">
+    <h2>ค้นหาสถานที่เที่ยวในประจวบคีรีขันธ์</h2>
+    <p>เลือกอำเภอและตำบล แล้วเลือกคำค้นหาเพื่อดูตำแหน่งบน Google Map</p>
+
+    <form class="search-form" id="searchForm">
+        <div class="search-field">
+            <label for="districtSelect">อำเภอ</label>
+            <select id="districtSelect">
+                <option value="">-- เลือกอำเภอ --</option>
+            </select>
+        </div>
+        <div class="search-field">
+            <label for="tambonSelect">ตำบล</label>
+            <select id="tambonSelect" disabled>
+                <option value="">-- ทุกตำบล --</option>
+            </select>
+        </div>
+        <div class="search-field search-field-wide">
+            <label for="keywordInput">คำค้นหา</label>
+            <input type="text" id="keywordInput" placeholder="เช่น ที่เที่ยว คาเฟ่ ชายหาด">
+        </div>
+        <button type="submit" class="search-btn">ค้นหา</button>
+    </form>
+
+    <div class="chips" id="keywordChips" aria-label="คำค้นหาแนะนำ"></div>
+
+    <p class="search-status" id="searchStatus" role="status"></p>
+
+    <div class="map-box">
+        <iframe id="mapFrame" title="Google Map" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C&hl=th&z=9&output=embed"></iframe>
+    </div>
+    <p><a class="button" id="openMapLink" href="#" target="_blank" rel="noopener">เปิดใน Google Maps</a></p>
+
+    <div id="placeResults" class="place-results"></div>
+</section>
+<p>ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชน</p>
+<section class="card">
+<h2>เริ่มจากจุดที่คุณสนใจ</h2>
+<p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+</section>
+<a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+</main>
+<footer>
+<p>วัชรากร 031 ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+
+</footer>
+</body>
+</html>
